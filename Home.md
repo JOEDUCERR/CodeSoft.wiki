@@ -4,21 +4,6 @@ CodeSoft is a web-based programming practice and code execution platform.
 
 The project uses a vanilla JavaScript frontend backed by FastAPI, PostgreSQL, Redis, and isolated Docker-based code execution.
 
-The README is intended for project introduction, setup, and quick-start usage. This Wiki documents the internal architecture, execution pipeline, security model, frontend behavior, and implementation decisions.
-
-## Documentation
-
-* [[Architecture Overview]]
-* [[Frontend Architecture]]
-* [[Backend Architecture]]
-* [[Code Execution Pipeline]]
-* [[Redis Worker]]
-* [[Docker Sandbox]]
-* [[Security Model]]
-* [[Local Development]]
-* [[Known Limitations]]
-* [[Execution Pipeline - Problems and Fixes]]
-
 ---
 
 # Architecture Overview
@@ -131,8 +116,6 @@ The FastAPI application provides:
 
 ### PostgreSQL
 
-PostgreSQL is the application's persistent database.
-
 The main models are:
 
 * `User`
@@ -143,7 +126,7 @@ Submission records contain the persistent execution state and result.
 
 ### Redis
 
-Redis provides the execution queue.
+Provides the execution queue.
 
 The queue name is:
 
@@ -167,9 +150,7 @@ The worker is responsible for:
 
 ### Docker
 
-User code is executed inside temporary Docker containers rather than directly in the FastAPI process or worker process.
-
-Execution containers are isolated from the network and resource constrained.
+User code is executed inside temporary Docker containers rather than directly in the FastAPI process or worker process. Good for isolation and portability.
 
 ## Execution Status Model
 
